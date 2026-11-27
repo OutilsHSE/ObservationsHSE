@@ -1,12 +1,12 @@
 /* CR HSE — CDES · Service worker
  * Rend l'appli installable (« Installer l'application » dans Chrome)
  * et utilisable hors connexion (réseau d'abord, cache en secours). */
-const CACHE = 'crhse-v3';   // V2 de la page (05/10/2026) : les anciennes copies sont effacées
+const CACHE = 'crhse-v4';   // 27/11/2026 : ne supprime plus que ses propres anciennes copies (préfixe crhse-), plus celles des autres outils
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys()
-    .then(cles => Promise.all(cles.filter(c => c !== CACHE).map(c => caches.delete(c))))   // l'ancienne page gardée hors ligne contenait l'adresse du serveur
+    .then(cles => Promise.all(cles.filter(c => c.startsWith('crhse-') && c !== CACHE).map(c => caches.delete(c))))   // l'ancienne page gardée hors ligne contenait l'adresse du serveur
     .then(() => clients.claim())
 ));
 
